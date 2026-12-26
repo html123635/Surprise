@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="200" height="200" viewBox="0 0 600 600">
+
+  <rect width="600" height="600" rx="35" fill="#ffe4f0"/>
+
+  <!-- Hair -->
+  <path d="M170 270 Q120 70 300 70 Q480 70 430 270
+           L460 470 Q300 550 140 470Z" fill="#382333"/>
+
+  <!-- Face -->
+  <ellipse cx="300" cy="260" rx="105" ry="130" fill="#ffd2b5"/>
+
+  <!-- Front hair -->
+  <path d="M195 220 Q180 100 290 105 Q400 90 405 220
+           Q350 160 300 175 Q240 205 195 220Z" fill="#382333"/>
+
+  <!-- Neck -->
+  <rect x="270" y="360" width="60" height="70"
+        rx="20" fill="#ffd2b5"/>
+
+  <!-- Dress -->
+  <path d="M220 410 Q300 370 380 410 Q430 470 465 570
+           L135 570 Q170 470 220 410Z" fill="#ff80b5"/>
+
+  <!-- Eyes -->
+  <g fill="#30202b">
+    <ellipse cx="260" cy="265" rx="9" ry="14"/>
+    <ellipse cx="340" cy="265" rx="9" ry="14"/>
+  </g>
+
+  <g fill="white">
+    <circle cx="263" cy="260" r="3"/>
+    <circle cx="343" cy="260" r="3"/>
+  </g>
+
+  <!-- Eyebrows -->
+  <path d="M245 240 Q260 230 275 240
+           M325 240 Q340 230 355 240"
+        stroke="#573044" stroke-width="5"
+        fill="none" stroke-linecap="round"/>
+
+  <!-- Cheeks -->
+  <g fill="#ff9cac" opacity=".6">
+    <ellipse cx="235" cy="300" rx="20" ry="10"/>
+    <ellipse cx="365" cy="300" rx="20" ry="10"/>
+  </g>
+
+  <!-- Smile -->
+  <path d="M280 325 Q300 345 320 325"
+        stroke="#b9576b" stroke-width="4"
+        fill="none" stroke-linecap="round"/>
+
+  <!-- Flower crown -->
+  <path d="M210 170 Q300 100 390 170"
+        stroke="#57945c" stroke-width="5" fill="none"/>
+
+  <g fill="#ffafd0">
+    <circle cx="225" cy="150" r="13"/>
+    <circle cx="260" cy="127" r="13"/>
+    <circle cx="300" cy="112" r="15"/>
+    <circle cx="340" cy="127" r="13"/>
+    <circle cx="375" cy="150" r="13"/>
+  </g>
+
+  <g fill="#ffd45c">
+    <circle cx="225" cy="150" r="5"/>
+    <circle cx="260" cy="127" r="5"/>
+    <circle cx="300" cy="112" r="5"/>
+    <circle cx="340" cy="127" r="5"/>
+    <circle cx="375" cy="150" r="5"/>
+  </g>
+
+  <!-- Hearts -->
+  <g fill="#ff80b5">
+    <path d="M100 180 C65 140 30 190 100 235
+             C170 190 135 140 100 180Z"/>
+    <path d="M490 200 C465 170 435 210 490 250
+             C545 210 515 170 490 200Z"/>
+  </g>
+
+  <!-- Title -->
+  <text x="300" y="593" text-anchor="middle"
+        font-size="24" fill="#9d477b"
+        font-family="Georgia">Beautiful Girl</text>
+
+</svg>

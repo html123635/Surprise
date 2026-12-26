@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise</title>
+    <link rel="stylesheet" href="birthday-pages.css">
+</head>
+<body>
+    <main>
+        <div class="party-banner" aria-hidden="true">🎈 🎊 🎂 🎉 🎁</div>
+        <h1>A Surprise for Ayesha! 🎁</h1>
+        <img src="photo1.jpeg" class="page-image" alt="photo-1">
+        <img src="surprise-art.svg" class="page-image" alt="A wrapped pink birthday gift with a golden ribbon">
+        <p>A little surprise for a very special birthday girl! 💖</p>
+        <button class="audio-button" type="button" onclick="playBirthdaySong()">Play Birthday Song 🎵</button>
+        <section class="page-section">
+            <h2>One more wish for you 🌸</h2>
+            <p>May your birthday be as bright, joyful, and lovely as you are. Here’s to a year filled with laughter, love, and beautiful new memories.</p>
+        </section>
+        <section class="page-section">
+            <h2>Your birthday surprise 🎉</h2>
+            <p>There is a little celebration waiting below. Type the birthday message to see it!</p>
+        </section>
+        <div class="surprise-box">
+            <label for="birthday-input">Type “happy birthday” for a surprise! 🎁</label>
+            <div class="input-decoration">
+                <span aria-hidden="true">🌹</span>
+                <input id="birthday-input" type="text" placeholder="Type happy birthday" autocomplete="off">
+                <span aria-hidden="true">🌹</span>
+            </div>
+            <p class="surprise-message" aria-live="polite"></p>
+        </div>
+        <nav aria-label="Birthday pages">
+            <a href="index.html">Greeting</a>
+            <a href="page2.html">Wishes</a>
+            <a href="page3.html" aria-current="page">Surprise 🎁</a>
+        </nav>
+        <p class="page-count">Page 3 of 3</p>
+    </main>
+    <script src="flower-burst.js"></script>
+    <script src="birthday-song.js"></script>
+    <script>
+        const birthdayInput = document.getElementById('birthday-input');
+        const surpriseMessage = document.querySelector('.surprise-message');
+        let celebrated = false;
+
+        birthdayInput.addEventListener('input', () => {
+            const isBirthday = birthdayInput.value.trim().toLowerCase() === 'happy birthday';
+            if (!isBirthday) {
+                celebrated = false;
+                surpriseMessage.textContent = '';
+                return;
+            }
+            if (celebrated) return;
+            celebrated = true;
+            surpriseMessage.textContent = '🎉 Happy Birthday! 🎂💖';
+            playBirthdaySong();
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const box = birthdayInput.getBoundingClientRect();
+            const decorations = ['🎉', '🎊', '🎈', '🌸', '🌹', '✨', '💖', '🎁', '🎂'];
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('span');
+                particle.className = 'celebration-particle';
+                particle.setAttribute('aria-hidden', 'true');
+                particle.textContent = decorations[Math.floor(Math.random() * decorations.length)];
+                particle.style.left = `${box.left + box.width / 2}px`;
+                particle.style.top = `${box.top + box.height / 2}px`;
+                particle.style.setProperty('--x', `${Math.round((Math.random() - 0.5) * 500)}px`);
+                particle.style.setProperty('--rise', `${-100 - Math.random() * 220}px`);
+                particle.style.setProperty('--fall', `${60 + Math.random() * 180}px`);
+                particle.style.setProperty('--rotation', `${Math.round((Math.random() - 0.5) * 720)}deg`);
+                particle.style.setProperty('--size', `${18 + Math.random() * 18}px`);
+                particle.style.setProperty('--duration', `${1.8 + Math.random()}s`);
+                particle.addEventListener('animationend', () => particle.remove(), { once: true });
+                document.body.appendChild(particle);
+            }
+        });
+    </script>
+</body>
+</html>

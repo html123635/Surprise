@@ -1,0 +1,85 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; padding: 16px; display: grid; place-items: center; font-family: Arial, sans-serif; color: white; text-align: center; background: linear-gradient(135deg, #12002f, #4b0082, #ff1493); }
+main { width: min(100%, 650px); padding: 18px; border: 1px solid #ffffff44; border-radius: 28px; background: #ffffff1c; backdrop-filter: blur(10px); box-shadow: 0 0 30px #ffffff33; }
+h1 { margin: 12px 0; color: #ffd700; font-size: clamp(26px, 5vw, 36px); }
+h2 { margin: 12px 0; color: #ffb6c1; }
+.page-image {
+    display: block;
+    width: 600px;
+    height: 400px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    margin: 10px auto;
+    border: 2px solid #ffd700;
+    border-radius: 15px; box-shadow: 0 0 28px #ff69b4; }
+.page-section { margin: 12px 0; padding: 12px ; border-radius: 20px; background: #ffffff12; }
+.audio-button { margin: 12px 0; padding: 12px 20px; border: 1px solid #ffd700; border-radius: 30px; color: white; background: #8a2be2; font: inherit; font-weight: bold; cursor: pointer; }
+p { margin: 8px 0; font-size: 15px; line-height: 1.3; }
+.party-banner { margin: 0 auto 10px; font-size: clamp(24px, 6vw, 38px); letter-spacing: 5px; filter: drop-shadow(0 0 10px #ffd700); }
+nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+nav a { display: inline-block; padding: 12px 20px; border-radius: 30px; color: white; background: #ff1493; text-decoration: none; font-weight: bold; box-shadow: 0 0 16px #ff69b4; }
+nav a[aria-current="page"] { background: #8a2be2; }
+.page-count { font-size: 14px; opacity: .8; }
+.surprise-box { margin: 16px auto 0; max-width: 360px; }
+.surprise-box label { display: block; margin-bottom: 10px; font-weight: bold; color: #ffd700; }
+.input-decoration { position: relative; }
+.input-decoration span { position: absolute; top: 50%; transform: translateY(-50%); font-size: 22px; pointer-events: none; }
+.input-decoration span:first-child { left: 14px; }
+.input-decoration span:last-child { right: 14px; }
+.surprise-box input { width: 100%; padding: 14px 46px; border: 2px solid #ffd700; border-radius: 30px; background: #fff; color: #4b0082; font: inherit; text-align: center; outline-offset: 4px; box-shadow: 0 0 18px #ff69b4; }
+.surprise-message { min-height: 1.6em; margin: 10px 0 0; color: #ffd700; font-weight: bold; }
+.celebration-particle { position: fixed; z-index: 10; pointer-events: none; font-size: var(--size); animation: burst var(--duration) ease-out forwards; }
+@keyframes burst {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(.4) rotate(0deg); }
+    65% { opacity: 1; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--rise))) scale(1) rotate(var(--rotation)); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--fall))) scale(.8) rotate(var(--rotation)); }
+}
+/* Reduce website height */
+        /* Opening screen */
+        #opening h1 {
+            font-size: 38px;
+            animation: glow 1.5s infinite alternate;
+ }
+
+#opening button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #ff1493;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff69b4;
+ }
+
+ #songFile {
+            margin: 12px 0;
+            max-width: 90%;
+ }
+
+#selectedSongName {
+            margin: 0 12px 12px;
+            font-size: 14px;
+}
+
+ #birthdaySong {
+            width: min(90%, 360px);
+            margin: 10px auto 10px;
+}
+
+.song-controls button {
+            margin: 4px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: #ff1493;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+}
+
+ .song-controls button:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+ }

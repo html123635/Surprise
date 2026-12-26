@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey, Birthday Girl!</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; padding: 16px; display: grid; place-items: center; font-family: Arial, sans-serif; color: white; text-align: center; background: linear-gradient(135deg, #12002f, #4b0082, #ff1493); }
+        main { width: min(100%, 650px); padding: 18px; border: 1px solid #ffffff44; border-radius: 28px; background: #ffffff1c; backdrop-filter: blur(10px); box-shadow: 0 0 30px #ffffff33; }
+        h1 { margin: 12px 0; color: #ffd700; font-size: clamp(26px, 5vw, 36px); }
+        h2 { margin: 12px 0; color: #ffb6c1; }
+        p { margin: 8px 0; font-size: 18px; line-height: 1.4; }
+        .page-image {
+    display: block;
+    width: 600px;
+    height: 400px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    margin: 10px auto;
+    border: 2px solid #ffd700;
+    border-radius: 15px; box-shadow: 0 0 28px #ff69b4; }
+        .page-section { margin: 32px 0; padding: 24px 18px; border-radius: 20px; background: #ffffff12; }
+        .audio-button { margin: 12px 0; padding: 12px 20px; border: 1px solid #ffd700; border-radius: 30px; color: white; background: #8a2be2; font: inherit; font-weight: bold; cursor: pointer; }
+        nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+        nav a { display: inline-block; padding: 12px 20px; border-radius: 30px; color: white; background: #ff1493; text-decoration: none; font-weight: bold; box-shadow: 0 0 16px #ff69b4; }
+        nav a[aria-current="page"] { background: #8a2be2; }
+        .page-count { font-size: 14px; opacity: .8; }
+        .party-banner { margin: 0 auto 10px; font-size: clamp(24px, 6vw, 38px); letter-spacing: 5px; filter: drop-shadow(0 0 10px #ffd700); }
+        main { position: relative; z-index: 1; }
+        .flower-rain { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+        .flower-rain span { position: absolute; top: -12%; left: var(--left); font-size: var(--size); opacity: .9; filter: drop-shadow(0 2px 4px #12002f88); animation: flower-fall var(--duration) linear var(--delay) infinite; }
+        @keyframes flower-fall { to { transform: translate3d(var(--drift, 35px), 115vh, 0) rotate(360deg); } }
+        .surprise-button { display: inline-block; margin-top: 12px; padding: 12px 20px; border: 0; border-radius: 30px; color: white; background: #ff1493; font: inherit; font-weight: bold; text-decoration: none; cursor: pointer; box-shadow: 0 0 16px #ff69b4; }
+        .surprise-box { margin: 16px auto 0; max-width: 360px; }
+        .surprise-box label { display: block; margin-bottom: 10px; font-weight: bold; color: #ffd700; }
+        .input-decoration { position: relative; }
+        .input-decoration span { position: absolute; top: 50%; transform: translateY(-50%); font-size: 22px; pointer-events: none; }
+        .input-decoration span:first-child { left: 14px; }
+        .input-decoration span:last-child { right: 14px; }
+        .surprise-box input { width: 100%; padding: 14px 46px; border: 2px solid #ffd700; border-radius: 30px; background: #fff; color: #4b0082; font: inherit; text-align: center; outline-offset: 4px; box-shadow: 0 0 18px #ff69b4; }
+        .surprise-message { min-height: 1.6em; margin: 10px 0 0; color: #ffd700; font-weight: bold; }
+        .celebration-particle { position: fixed; z-index: 10; pointer-events: none; font-size: var(--size); animation: burst var(--duration) ease-out forwards; }
+        @keyframes burst {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(.4) rotate(0deg); }
+            65% { opacity: 1; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--rise))) scale(1) rotate(var(--rotation)); }
+            100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--fall))) scale(.8) rotate(var(--rotation)); }
+        }
+        @media (prefers-reduced-motion: reduce) { .flower-rain { display: none; } }
+          
+                /* Opening screen */
+                        #opening {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #12002f, #8a2be2);
+            z-index: 10;
+        }
+
+        #opening h1 {
+            font-size: 38px;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        #opening button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #ff1493;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff69b4;
+        }
+
+        #songFile {
+            margin: 12px 0;
+            max-width: 90%;
+        }
+
+        #selectedSongName {
+            margin: 0 12px 12px;
+            font-size: 14px;
+        }
+
+        #birthdaySong {
+            width: min(90%, 360px);
+            margin: 10px auto 10px;
+        }
+
+        .song-controls button {
+            margin: 4px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: #ff1493;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .song-controls button:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+</style>
+
+</head>
+<body>
+
+    <div class="flower-rain" aria-hidden="true">
+        <span style="--left: 3%; --size: 28px; --duration: 8s; --delay: -2s;">🌹</span>
+        <span style="--left: 9%; --size: 22px; --duration: 11s; --delay: -7s;">🌸</span>
+        <span style="--left: 15%; --size: 30px; --duration: 9s; --delay: -4s;">🎉</span>
+        <span style="--left: 21%; --size: 24px; --duration: 12s; --delay: -10s;">🌹</span>
+        <span style="--left: 27%; --size: 26px; --duration: 10s; --delay: -5s;">🌼</span>
+        <span style="--left: 33%; --size: 32px; --duration: 13s; --delay: -9s;">🎈</span>
+        <span style="--left: 39%; --size: 23px; --duration: 8s; --delay: -3s;">🌹</span>
+        <span style="--left: 45%; --size: 28px; --duration: 11s; --delay: -8s;">🌺</span>
+        <span style="--left: 51%; --size: 22px; --duration: 14s; --delay: -6s;">🎊</span>
+        <span style="--left: 57%; --size: 30px; --duration: 9s; --delay: -1s;">🌹</span>
+        <span style="--left: 63%; --size: 24px; --duration: 12s; --delay: -11s;">🌸</span>
+        <span style="--left: 69%; --size: 32px; --duration: 10s; --delay: -4s;">🎂</span>
+        <span style="--left: 75%; --size: 26px; --duration: 13s; --delay: -7s;">🌹</span>
+        <span style="--left: 81%; --size: 22px; --duration: 8s; --delay: -5s;">🌼</span>
+        <span style="--left: 87%; --size: 30px; --duration: 11s; --delay: -2s;">🎉</span>
+        <span style="--left: 93%; --size: 25px; --duration: 14s; --delay: -9s;">🌹</span>
+        <span style="--left: 12%; --size: 21px; --duration: 10s; --delay: -12s;">✨</span>
+        <span style="--left: 37%; --size: 24px; --duration: 12s; --delay: -6s;">🌹</span>
+        <span style="--left: 72%; --size: 22px; --duration: 9s; --delay: -8s;">🎊</span>
+        <span style="--left: 96%; --size: 24px; --duration: 13s; --delay: -3s;">🌸</span>
+    </div>
+    <!-- Opening screen -->
+    <div id="opening">
+
+        <h1>🎁 A Birthday Surprise for you🎁</h1>
+
+        <p>Something special is waiting for you ❤️</p>
+
+        <label for="songFile">Choose a birthday song:</label>
+        <input type="file" id="songFile" accept="audio/*">
+        <p id="selectedSongName" aria-live="polite">No song selected</p>
+        <p>Choose a song and it will play when you open your surprise. 🎵</p>
+<section class="page-section">
+  <h2>My wish for you 🌟</h2>
+  <p>May all your dreams come true!</p>
+</section>
+        <button type="button" id="openSurprise">Click For Open 🎁</button>
+    </div>
+    <main>
+        <div class="party-banner" aria-hidden="true">🎈 🎊 🎂 🎉 🎁</div>
+        <h1>Happy Birthday To You, Ayesha.</h1>
+        <h1>Hey, Birthday Girl! 🎂,</h1>
+        <h1>______This is for you 🌸🎉✨🌹</h1>
+        <img src="photo2.jpeg" class="page-image" alt="Photo 2">
+        <img src="greeting-art.svg" class="page-image" alt="A pink heart surrounded by birthday sparkles">
+       
+        <p>Happy Birthday, my dear Ayesha! I hope your special day is full of happiness, laughter, and beautiful memories. ❤️</p>
+        <button class="audio-button" type="button" onclick="playBirthdaySong()">Play Birthday Song 🎵</button>
+        <section class="page-section">
+            <h2>A day just for you ✨</h2>
+        </section>
+        <audio id="birthdaySong" controls hidden>Your browser does not support audio playback.</audio>
+        <p id="songStatus" aria-live="polite"></p>
+        <section class="page-section">
+            <h2>With lots of love 💖</h2>
+        </section>
+        <nav aria-label="Birthday pages">
+            <a href="index.html" aria-current="page">Greeting</a>
+            <a href="page2.html">Wishes</a>
+            <a href="page3.html">Surprise 🎁</a>
+        </nav>
+        <p class="page-count">Page 1 of 3</p>
+    </main>
+    <script src="flower-burst.js"></script>
+    <script src="birthday-song.js"></script>
+    <script>
+        const songFile = document.getElementById('songFile');
+        const songName = document.getElementById('selectedSongName');
+        const birthdaySong = document.getElementById('birthdaySong');
+        const songStatus = document.getElementById('songStatus');
+        let songUrl = null;
+
+        songFile.addEventListener('change', () => {
+            const file = songFile.files[0];
+            if (!file) return;
+            if (songUrl) URL.revokeObjectURL(songUrl);
+            songUrl = URL.createObjectURL(file);
+            birthdaySong.src = songUrl;
+            birthdaySong.hidden = false;
+            songName.textContent = file.name;
+        });
+
+        document.getElementById('openSurprise').addEventListener('click', () => {
+            document.getElementById('opening').remove();
+            if (songUrl) {
+                birthdaySong.play().catch(() => {
+                    songStatus.textContent = 'Press play on the audio player to start your song.';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
